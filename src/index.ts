@@ -78,12 +78,17 @@ app.get("/", (req: Request, res: Response) => {
     </div>
   </div>
   <footer>Developed by Ribhu</footer>
-  <audio id="bgMusic" autoplay loop hidden>
+<audio id="bgMusic" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mp3">
   </audio>
   <script>
-    window.addEventListener('load', () => {
-      document.getElementById('bgMusic').play().catch(() => {});
+    const bgMusic = document.getElementById('bgMusic');
+    const startOverlay = document.getElementById('startOverlay');
+    const startBtn = document.getElementById('startBtn');
+    
+    startBtn.addEventListener('click', () => {
+      bgMusic.play();
+      startOverlay.classList.add('hidden');
     });
   </script>
 </body>
