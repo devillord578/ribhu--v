@@ -12,7 +12,7 @@ app.get("/", (req: Request, res: Response) => {
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
   <style>
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
-    body{background:linear-gradient(to bottom right, #0f0f23, #1a1a3e, #0d0d1a);color:white;text-align:center;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;position:relative;}
+    body{background:linear-gradient(to bottom right, #0008ff, ##7000ff, ##ff00ee);color:white;text-align:center;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;position:relative;}
     .bg-image{position:fixed;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=1920') center/cover no-repeat;opacity:0.12;z-index:0;}
     .bg-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(to bottom right, rgba(15,15,35,0.92), rgba(26,26,62,0.85), rgba(13,13,26,0.95));z-index:1;}
     .orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:2;animation:floatOrb 10s ease-in-out infinite;}
