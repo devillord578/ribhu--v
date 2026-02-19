@@ -163,5 +163,3 @@ res.send(`
 });  app.listen(PORT, () => {
 console.log("AstraX website running on port " + PORT);
 });
-
-Ye dekh astrax wala ab aisa hi bas maine jo jo bola tha wo add kar
