@@ -28,7 +28,7 @@ app.get("/", (req: Request, res: Response) => {
     @keyframes glowRotate{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}@keyframes glowPulse{0%, 100%{opacity:0.6;transform:scale(1);}50%{opacity:0.9;transform:scale(1.05);}}
     .profile-img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,0.15);box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);animation:profileBorder 3s ease-in-out infinite;}
     @keyframes profileBorder{0%, 100%{border-color:rgba(255,255,255,0.15);box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);}50%{border-color:rgba(255,0,128,0.4);box-shadow:0 0 30px rgba(255,0,128,0.3),0 25px 50px -12px rgba(0,0,0,0.5);}}
-    h1{font-size:48px;font-weight:900;margin-bottom:10px;letter-spacing:3px;background:linear-gradient(90deg, #1a1a2e, #4a4a6a, #2d2d44, #1a1a2e);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmerText 4s ease-in-out infinite,fadeInUp 1s ease-out 0.3s both;}
+    h1{font-size:48px;font-weight:900;margin-bottom:10px;letter-spacing:3px;background:linear-gradient(90deg, #ff0080, #00f5ff, #ff0080);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmerText 3s ease-in-out infinite,fadeInUp 1s ease-out 0.3s both;}
     @keyframes shimmerText{0%, 100%{background-position:0% center;}50%{background-position:200% center;}}@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
     .tagline{color:#9ca3af;margin-bottom:40px;font-weight:300;letter-spacing:4px;text-transform:uppercase;font-size:13px;animation:fadeInUp 1s ease-out 0.6s both;}
     .links{display:flex;flex-direction:column;gap:20px;width:100%;}
@@ -45,7 +45,6 @@ app.get("/", (req: Request, res: Response) => {
     .btn-facebook{--gradient-start:#1877f2;--gradient-end:#0d5ecb;--glow-color:rgba(24,119,242,0.6);}.btn-facebook:hover{background:linear-gradient(135deg, rgba(24,119,242,0.25), rgba(24,119,242,0.15));}.btn-facebook .btn-text{background:linear-gradient(135deg, #1877f2, #4da6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
     .icon{margin-right:12px;font-size:22px;transition:0.3s;}.btn:hover .icon{transform:scale(1.2) rotate(5deg);}
     footer{position:absolute;bottom:40px;z-index:10;font-size:11px;color:#4b5563;text-transform:uppercase;letter-spacing:4px;transition:0.4s;animation:fadeInUp 1s ease-out 1.5s both;}footer:hover{color:#ff0080;text-shadow:0 0 20px rgba(255,0,128,0.5);}
-    .cursor{position:fixed;width:20px;height:20px;border:2px solid rgba(255,0,128,0.5);border-radius:50%;pointer-events:none;z-index:100;transition:transform 0.1s;mix-blend-mode:difference;}
     .loading{position:fixed;top:0;left:0;width:100%;height:100%;background:#0f0f23;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:fadeOut 1s ease 2s forwards;}
     .loading-text{font-size:28px;font-weight:900;background:linear-gradient(90deg, #ff0080, #00f5ff, #7928ca, #ff0080);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 1.5s ease-in-out infinite;}
     .loading-bar{width:150px;height:3px;background:rgba(255,255,255,0.1);margin-top:20px;border-radius:10px;overflow:hidden;}
@@ -79,15 +78,12 @@ app.get("/", (req: Request, res: Response) => {
     </div>
   </div>
   <footer>Developed by Ribhu</footer>
+  <audio id="bgMusic" autoplay loop hidden>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mp3">
+  </audio>
   <script>
-    const cursor = document.getElementById('cursor');
-    document.addEventListener('mousemove', (e) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(1.5)'; });
-      btn.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; });
+    window.addEventListener('load', () => {
+      document.getElementById('bgMusic').play().catch(() => {});
     });
   </script>
 </body>
