@@ -1,100 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIPRO PAL</title>
 
-// Neon Link Website - TypeScript Version
-
-document.body.innerHTML = `
 <style>
-body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #000000);
-  background-size: 400% 400%;
-  animation: gradientBG 10s ease infinite;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  color: white;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
 }
 
-@keyframes gradientBG {
-  0% {background-position: 0% 50%;}
-  50% {background-position: 100% 50%;}
-  100% {background-position: 0% 50%;}
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1f1c2c);
+  background-size:400% 400%;
+  animation: gradientMove 10s ease infinite;
+  color:white;
 }
 
-.container {
-  text-align: center;
-  width: 90%;
-  max-width: 400px;
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
 }
 
-.profile-img {
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #00f7ff;
-  box-shadow: 0 0 20px #00f7ff, 0 0 40px #00f7ff;
-  margin-bottom: 10px;
+.container{
+  padding:20px;
 }
 
-.name {
-  font-size: 24px;
-  font-weight: bold;
-  color: #00f7ff;
-  text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
-  margin-bottom: 25px;
+.profile-img{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #00f5ff;
+  box-shadow:0 0 25px #00f5ff,0 0 50px #ff00ff;
+  animation: float 4s ease-in-out infinite;
 }
 
-.link-btn {
-  display: block;
-  text-decoration: none;
-  padding: 15px;
-  margin: 15px 0;
-  border-radius: 30px;
-  font-weight: bold;
-  color: white;
-  border: 2px solid #00f7ff;
-  transition: 0.4s ease;
-  box-shadow: 0 0 10px #00f7ff;
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
 }
 
-.link-btn:hover {
-  background: #00f7ff;
-  color: black;
-  box-shadow: 0 0 20px #00f7ff, 0 0 40px #00f7ff;
-  transform: scale(1.07);
+.name{
+  margin-top:20px;
+  font-size:38px;
+  font-weight:bold;
+  background: linear-gradient(90deg,#00f5ff,#ff00ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
-.footer {
-  margin-top: 30px;
-  font-size: 12px;
-  opacity: 0.7;
+.buttons{
+  margin-top:30px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
 }
+
+.btn{
+  padding:12px 30px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  color:white;
+  background: linear-gradient(90deg,#00f5ff,#ff00ff);
+  box-shadow:0 0 15px #00f5ff,0 0 30px #ff00ff;
+  transition:0.3s ease;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 25px #00f5ff,0 0 50px #ff00ff;
+}
+
+.footer{
+  margin-top:40px;
+  font-size:12px;
+  opacity:0.7;
+}
+
 </style>
+</head>
+
+<body>
 
 <div class="container">
 
-<img src="https://cdn.discordapp.com/attachments/1473712920071246008/1473976579657830440/IMG_20260219_150553.jpg" class="profile-img">
+  <!-- Profile Image -->
+  <img class="profile-img" src="https://cdn.discordapp.com/attachments/1473712920071246008/1473976579657830440/IMG_20260219_150553.jpg?ex=69982b29&is=6996d9a9&hm=8119550b1fb88c1ea7ef86a8fad54189d7c23bd6ada243b33f45a1ba27090ee9&" alt="DIPRO PAL">
 
-<div class="name">DIPRO PAL</div>
+  <!-- Name -->
+  <div class="name">DIPRO PAL</div>
 
-<a class="link-btn" href="https://youtube.com/YOURCHANNEL" target="_blank">
-🎥 YouTube
-</a>
+  <!-- Buttons -->
+  <div class="buttons">
 
-<a class="link-btn" href="https://www.instagram.com/dipro_official_2.0" target="_blank">
-📸 Instagram
-</a>
+    <a class="btn" href="https://www.instagram.com/dipro_official_2.0?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">
+      Instagram
+    </a>
 
-<a class="link-btn" href="YOUR_FACEBOOK_LINK" target="_blank">
-👍 Facebook
-</a>
+    <a class="btn" href="https://youtube.com" target="_blank">
+      YouTube
+    </a>
 
-<div class="footer">
-Developed by Ribhu
+    <a class="btn" href="https://facebook.com" target="_blank">
+      Facebook
+    </a>
+
+  </div>
+
+  <div class="footer">
+    Developed by Ribhu
+  </div>
+
 </div>
 
-</div>
-`;
+</body>
+</html>
