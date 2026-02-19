@@ -1,166 +1,273 @@
-import express, { Request, Response } from "express";
+import { ReactElement } from 'react';
+import { FaInstagram, FaYoutube, FaFacebook } from 'react-icons/fa';
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+export default function Home(): ReactElement {
+  return (
+    React.createElement('div', {
+      style: {
+        minHeight: '100vh',
+        width: '100%',
+        background: 'linear-gradient(to bottom right, #111827, #4c1d95, #000000)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '16px',
+        position: 'relative',
+        overflow: 'hidden'
+      }
+    },
+      // Background Glow Effects
+      React.createElement('div', {
+        style: {
+          position: 'absolute',
+          top: '80px',
+          left: '80px',
+          width: '288px',
+          height: '288px',
+          backgroundColor: '#a855f7',
+          borderRadius: '50%',
+          filter: 'blur(100px)',
+          opacity: 0.2,
+          animation: 'pulse 2s infinite'
+        }
+      }),
+      React.createElement('div', {
+        style: {
+          position: 'absolute',
+          bottom: '80px',
+          right: '80px',
+          width: '288px',
+          height: '288px',
+          backgroundColor: '#ec4899',
+          borderRadius: '50%',
+          filter: 'blur(100px)',
+          opacity: 0.2,
+          animation: 'pulse 2s infinite'
+        }
+      }),
 
-app.get("/", (req: Request, res: Response) => {
-res.send(`
+      // Main Container
+      React.createElement('div', {
+        style: {
+          position: 'relative',
+          zIndex: 10,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          width: '100%',
+          maxWidth: '448px'
+        },
+        
+        // Profile Picture Circle with Neon Glow
+        children: [
+          React.createElement('div', {
+            style: { position: 'relative', marginBottom: '24px' },
+            children: [
+              React.createElement('div', {
+                style: {
+                  position: 'absolute',
+                  top: '-4px',
+                  left: '-4px',
+                  right: '-4px',
+                  bottom: '-4px',
+                  background: 'linear-gradient(to right, #f472b6, #9333ea)',
+                  borderRadius: '50%',
+                  filter: 'blur(10px)',
+                  opacity: 0.5,
+                  transition: 'all 0.3s'
+                }
+              }),
+              React.createElement('img', {
+                src: 'https://cdn.discordapp.com/attachments/1473712920071246008/1473976579657830440/IMG_20260219_150553.jpg?ex=69982b29&is=6996d9a9&hm=8119550b1fb88c1ea7ef86a8fad54189d7c23bd6ada243b33f45a1ba27090ee9',
+                alt: 'Dipro Pal',
+                style: {
+                  position: 'relative',
+                  width: '144px',
+                  height: '144px',
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  border: '4px solid #111827',
+                  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
+                }
+              })
+            ]
+          }),
 
-  <!DOCTYPE html>    <html>  
-  <head>  
-    <title>AstraX - All In One Discord Bot</title>  
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">  
-    <style>  
-      *{  
-        margin:0;  
-        padding:0;  
-        box-sizing:border-box;  
-        font-family:'Poppins',sans-serif;  
-      }  body{  
-    background:#000;  
-    color:white;  
-    text-align:center;  
-    overflow-x:hidden;  
-  }  
+          // Name: DIPRO PAL
+          React.createElement('h1', {
+            style: {
+              fontSize: '2.25rem',
+              fontWeight: '800',
+              color: 'white',
+              marginBottom: '8px',
+              letterSpacing: '0.025em',
+              textShadow: '0 4px 6px rgba(0, 0, 0, 0.3)'
+            }
+          }, 'DIPRO PAL'),
+          
+          React.createElement('p', {
+            style: {
+              color: '#d1d5db',
+              marginBottom: '32px',
+              fontWeight: '300',
+              letterSpacing: '0.05em'
+            }
+          }, 'Welcome to my World'),
 
-  body::before{  
-    content:'';  
-    position:fixed;  
-    width:700px;  
-    height:700px;  
-    background:radial-gradient(circle,#00f5ff33,#ff008033);  
-    filter:blur(120px);  
-    top:20%;  
-    left:50%;  
-    transform:translateX(-50%);  
-    z-index:-1;  
-  }  
+          // Social Media Buttons Container
+          React.createElement('div', {
+            style: { width: '100%', display: 'flex', flexDirection: 'column', gap: '16px' },
+            children: [
+              
+              // Instagram Button
+              React.createElement('a', {
+                href: 'https://www.instagram.com/dipro_official_2.0?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                style: {
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '100%',
+                  padding: '16px 24px',
+                  borderRadius: '9999px',
+                  backgroundColor: 'rgba(17, 24, 39, 0.8)',
+                  border: '1px solid #ec4899',
+                  color: 'white',
+                  fontWeight: '700',
+                  fontSize: '1.125rem',
+                  textDecoration: 'none',
+                  backdropFilter: 'blur(4px)',
+                  transition: 'all 0.3s ease',
+                  boxShadow: '0 0 0 transparent'
+                },
+                onMouseEnter: function(e: any) {
+                  e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
+                  e.currentTarget.style.boxShadow = '0 0 20px rgba(236, 72, 153, 0.6)';
+                  e.currentTarget.style.border = 'transparent';
+                },
+                onMouseLeave: function(e: any) {
+                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                  e.currentTarget.style.boxShadow = '0 0 0 transparent';
+                  e.currentTarget.style.border = '1px solid #ec4899';
+                }
+              }, 
+                React.createElement('FaInstagram', { style: { marginRight: '12px', color: '#ec4899', fontSize: '1.25rem' } }),
+                React.createElement('span', {
+                  style: { background: 'linear-gradient(to right, #ec4899, #a855f7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
+                }, 'Instagram')
+              ),
 
-  section{  
-    padding:80px 20px;  
-  }  
+              // YouTube Button
+              React.createElement('a', {
+                href: 'https://www.youtube.com',
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                style: {
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '100%',
+                  padding: '16px 24px',
+                  borderRadius: '9999px',
+                  backgroundColor: 'rgba(17, 24, 39, 0.8)',
+                  border: '1px solid #dc2626',
+                  color: 'white',
+                  fontWeight: '700',
+                  fontSize: '1.125rem',
+                  textDecoration: 'none',
+                  backdropFilter: 'blur(4px)',
+                  transition: 'all 0.3s ease',
+                  boxShadow: '0 0 0 transparent'
+                },
+                onMouseEnter: function(e: any) {
+                  e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
+                  e.currentTarget.style.boxShadow = '0 0 20px rgba(220, 38, 38, 0.6)';
+                  e.currentTarget.style.border = 'transparent';
+                },
+                onMouseLeave: function(e: any) {
+                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                  e.currentTarget.style.boxShadow = '0 0 0 transparent';
+                  e.currentTarget.style.border = '1px solid #dc2626';
+                }
+              },
+                React.createElement('FaYoutube', { style: { marginRight: '12px', color: '#dc2626', fontSize: '1.25rem' } }),
+                React.createElement('span', {
+                  style: { background: 'linear-gradient(to right, #dc2626, #f87171)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
+                }, 'YouTube')
+              ),
 
-  .logo{  
-    width:220px;  
-    margin-bottom:25px;  
-    animation: float 4s ease-in-out infinite;  
-    filter: drop-shadow(0 0 30px #ff0080);  
-  }  
+              // Facebook Button
+              React.createElement('a', {
+                href: 'https://www.facebook.com',
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                style: {
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '100%',
+                  padding: '16px 24px',
+                  borderRadius: '9999px',
+                  backgroundColor: 'rgba(17, 24, 39, 0.8)',
+                  border: '1px solid #2563eb',
+                  color: 'white',
+                  fontWeight: '700',
+                  fontSize: '1.125rem',
+                  textDecoration: 'none',
+                  backdropFilter: 'blur(4px)',
+                  transition: 'all 0.3s ease',
+                  boxShadow: '0 0 0 transparent'
+                },
+                onMouseEnter: function(e: any) {
+                  e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
+                  e.currentTarget.style.boxShadow = '0 0 20px rgba(37, 99, 235, 0.6)';
+                  e.currentTarget.style.border = 'transparent';
+                },
+                onMouseLeave: function(e: any) {
+                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                  e.currentTarget.style.boxShadow = '0 0 0 transparent';
+                  e.currentTarget.style.border = '1px solid #2563eb';
+                }
+              },
+                React.createElement('FaFacebook', { style: { marginRight: '12px', color: '#2563eb', fontSize: '1.25rem' } }),
+                React.createElement('span', {
+                  style: { background: 'linear-gradient(to right, #2563eb, #60a5fa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
+                }, 'Facebook')
+              ),
 
-  @keyframes float {  
-    0% { transform: translateY(0px); }  
-    50% { transform: translateY(-15px); }  
-    100% { transform: translateY(0px); }  
-  }  
+            ]
+          })
+        ]
+      }),
 
-  h1{  
-    font-size:60px;  
-    background: linear-gradient(90deg,#00f5ff,#8a2be2,#ff0080);  
-    -webkit-background-clip:text;  
-    -webkit-text-fill-color:transparent;  
-  }  
+      // Footer: Developed by Ribhu
+      React.createElement('div', {
+        style: {
+          position: 'absolute',
+          bottom: '32px',
+          width: '100%',
+          textAlign: 'center'
+        },
+        children: React.createElement('p', {
+          style: {
+            fontSize: '0.75rem',
+            color: '#6b7280',
+            textTransform: 'uppercase',
+            letterSpacing: '0.1em',
+            cursor: 'default'
+          }
+        }, 'Developed by Ribhu')
+      }),
 
-  .tagline{  
-    opacity:0.85;  
-    margin:20px 0 40px;  
-    font-size:20px;  
-  }  
-
-  .btn{  
-    display:inline-block;  
-    padding:18px 45px;  
-    background: linear-gradient(90deg,#00f5ff,#ff0080);  
-    color:white;  
-    text-decoration:none;  
-    border-radius:40px;  
-    font-weight:bold;  
-    transition:0.3s;  
-    box-shadow:0 0 20px #00f5ff,0 0 30px #ff0080;  
-  }  
-
-  .btn:hover{  
-    transform:scale(1.08);  
-    box-shadow:0 0 35px #00f5ff,0 0 60px #ff0080;  
-  }  
-
-  .features{  
-    display:grid;  
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));  
-    gap:30px;  
-    max-width:1000px;  
-    margin:auto;  
-  }  
-
-  .card{  
-    background:#111;  
-    padding:30px;  
-    border-radius:20px;  
-    transition:0.3s;  
-    border:1px solid #222;  
-  }  
-
-  .card:hover{  
-    transform:translateY(-10px);  
-    border-color:#ff0080;  
-  }  
-
-  footer{  
-    padding:40px 20px;  
-    background:#0a0a0a;  
-    opacity:0.7;  
-    font-size:14px;  
-  }  
-</style>
-
-  </head>  
-  <body>  <section>  
-  <img class="logo" src="https://cdn.discordapp.com/attachments/1473712921103302688/1473947061971058699/IMG_20260209_144032.png?ex=69980fac&is=6996be2c&hm=7b4287ebad66d5112bb202ce0ae671ea76fe4a8cc5ce87f82be3ef7219363de4&" />  
-  <h1>ASTRAX</h1>  
-  <p class="tagline">All In One Discord Bot – Moderation • Music • Tickets • Giveaways • Utility</p>  
-  <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1470688076358484080&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank">  
-    🚀 Invite AstraX  
-  </a>  
-</section>  
-
-<section>  
-  <h2 style="margin-bottom:50px;font-size:35px;">✨ Features</h2>  
-  <div class="features">  
-    <div class="card">  
-      <h3>🛡 Advanced Moderation</h3>  
-      <p>Auto moderation, logs, anti-spam, anti-link, and powerful admin tools.</p>  
-    </div>  
-    <div class="card">  
-      <h3>🎵 Music System</h3>  
-      <p>High quality music with smooth playback and fast response time.</p>  
-    </div>  
-    <div class="card">  
-      <h3>🎫 Ticket System</h3>  
-      <p>Professional support ticket panel with category & role management.</p>  
-    </div>  
-    <div class="card">  
-      <h3>🎉 Giveaways</h3>  
-      <p>Easy giveaway commands with reroll and multi-winner support.</p>  
-    </div>  
-    <div class="card">  
-      <h3>📊 Leveling System</h3>  
-      <p>XP system, rank cards, and leaderboard for community engagement.</p>  
-    </div>  
-    <div class="card">  
-      <h3>⚡ 24/7 Online</h3>  
-      <p>Fast & reliable uptime with optimized performance.</p>  
-    </div>  
-  </div>  
-</section>  
-
-<footer>  
-  © 2026 AstraX Bot | Made with ❤️ for Discord Communities  
-</footer>
-
-  </body>  
-  </html>  
-  `);  
-});  app.listen(PORT, () => {
-console.log("AstraX website running on port " + PORT);
-});
-
+      // CSS for animation
+      React.createElement('style', null, `
+        @keyframes pulse {
+          0%, 100% { opacity: 0.2; }
+          50% { opacity: 0.3; }
+        }
+      `)
+    )
+  );
+}
