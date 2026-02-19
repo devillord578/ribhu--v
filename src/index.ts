@@ -1,273 +1,198 @@
-import { ReactElement } from 'react';
-import { FaInstagram, FaYoutube, FaFacebook } from 'react-icons/fa';
+import express, { Request, Response } from "express";
 
-export default function Home(): ReactElement {
-  return (
-    React.createElement('div', {
-      style: {
-        minHeight: '100vh',
-        width: '100%',
-        background: 'linear-gradient(to bottom right, #111827, #4c1d95, #000000)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '16px',
-        position: 'relative',
-        overflow: 'hidden'
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.get("/", (req: Request, res: Response) => {
+  res.send(`
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <title>Dipro Pal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+      *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
       }
-    },
-      // Background Glow Effects
-      React.createElement('div', {
-        style: {
-          position: 'absolute',
-          top: '80px',
-          left: '80px',
-          width: '288px',
-          height: '288px',
-          backgroundColor: '#a855f7',
-          borderRadius: '50%',
-          filter: 'blur(100px)',
-          opacity: 0.2,
-          animation: 'pulse 2s infinite'
-        }
-      }),
-      React.createElement('div', {
-        style: {
-          position: 'absolute',
-          bottom: '80px',
-          right: '80px',
-          width: '288px',
-          height: '288px',
-          backgroundColor: '#ec4899',
-          borderRadius: '50%',
-          filter: 'blur(100px)',
-          opacity: 0.2,
-          animation: 'pulse 2s infinite'
-        }
-      }),
 
-      // Main Container
-      React.createElement('div', {
-        style: {
-          position: 'relative',
-          zIndex: 10,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          width: '100%',
-          maxWidth: '448px'
-        },
+      body{
+        background:linear-gradient(to bottom right, #111827, #4c1d95, #000000);
+        color:white;
+        text-align:center;
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        overflow-x:hidden;
+        position:relative;
+      }
+
+      body::before{
+        content:'';
+        position:fixed;
+        width:700px;
+        height:700px;
+        background:radial-gradient(circle,#a855f7,#ec4899);
+        filter:blur(120px);
+        opacity:0.15;
+        top:20%;
+        left:50%;
+        transform:translateX(-50%);
+        z-index:-1;
+      }
+
+      .container{
+        padding:20px;
+        max-width:450px;
+        width:100%;
+      }
+
+      .profile-container{
+        position:relative;
+        display:inline-block;
+        margin-bottom:20px;
+      }
+
+      .profile-glow{
+        position:absolute;
+        top:-8px;
+        left:-8px;
+        right:-8px;
+        bottom:-8px;
+        background:linear-gradient(to right, #f472b6, #9333ea);
+        border-radius:50%;
+        filter:blur(15px);
+        opacity:0.6;
+        z-index:-1;
+      }
+
+      .profile-img{
+        width:140px;
+        height:140px;
+        border-radius:50%;
+        object-fit:cover;
+        border:4px solid #111827;
+        box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);
+      }
+
+      h1{
+        font-size:38px;
+        font-weight:800;
+        margin-bottom:5px;
+        background:linear-gradient(90deg,#ec4899,#a855f7);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+      }
+
+      .tagline{
+        color:#d1d5db;
+        margin-bottom:30px;
+        font-weight:300;
+      }
+
+      .links{
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+        width:100%;
+      }
+
+      .btn{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:16px 24px;
+        background:rgba(17,24,39,0.8);
+        color:white;
+        text-decoration:none;
+        border-radius:50px;
+        font-weight:bold;
+        font-size:16px;
+        transition:0.3s;
+        border:1px solid;
+        backdrop-filter:blur(4px);
+      }
+
+      .btn-insta{
+        border-color:#ec4899;
+      }
+      .btn-insta:hover{
+        background:rgba(236,72,153,0.2);
+        box-shadow:0 0 25px rgba(236,72,153,0.5);
+        transform:translateY(-3px);
+      }
+
+      .btn-youtube{
+        border-color:#dc2626;
+      }
+      .btn-youtube:hover{
+        background:rgba(220,38,38,0.2);
+        box-shadow:0 0 25px rgba(220,38,38,0.5);
+        transform:translateY(-3px);
+      }
+
+      .btn-facebook{
+        border-color:#2563eb;
+      }
+      .btn-facebook:hover{
+        background:rgba(37,99,235,0.2);
+        box-shadow:0 0 25px rgba(37,99,235,0.5);
+        transform:translateY(-3px);
+      }
+
+      .icon{
+        margin-right:10px;
+        font-size:18px;
+      }
+
+      footer{
+        position:absolute;
+        bottom:30px;
+        font-size:12px;
+        color:#6b7280;
+        text-transform:uppercase;
+        letter-spacing:2px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="container">
+      <div class="profile-container">
+        <div class="profile-glow"></div>
+        <img class="profile-img" src="https://cdn.discordapp.com/attachments/1473712920071246008/1473976579657830440/IMG_20260219_150553.jpg?ex=69982b29&is=6996d9a9&hm=8119550b1fb88c1ea7ef86a8fad54189d7c23bd6ada243b33f45a1ba27090ee9" alt="Dipro Pal" />
+      </div>
+
+      <h1>DIPRO PAL</h1>
+      <p class="tagline">Welcome to my World</p>
+
+      <div class="links">
+        <a class="btn btn-insta" href="https://www.instagram.com/dipro_official_2.0?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">
+          <span class="icon">📸</span> Instagram
+        </a>
         
-        // Profile Picture Circle with Neon Glow
-        children: [
-          React.createElement('div', {
-            style: { position: 'relative', marginBottom: '24px' },
-            children: [
-              React.createElement('div', {
-                style: {
-                  position: 'absolute',
-                  top: '-4px',
-                  left: '-4px',
-                  right: '-4px',
-                  bottom: '-4px',
-                  background: 'linear-gradient(to right, #f472b6, #9333ea)',
-                  borderRadius: '50%',
-                  filter: 'blur(10px)',
-                  opacity: 0.5,
-                  transition: 'all 0.3s'
-                }
-              }),
-              React.createElement('img', {
-                src: 'https://cdn.discordapp.com/attachments/1473712920071246008/1473976579657830440/IMG_20260219_150553.jpg?ex=69982b29&is=6996d9a9&hm=8119550b1fb88c1ea7ef86a8fad54189d7c23bd6ada243b33f45a1ba27090ee9',
-                alt: 'Dipro Pal',
-                style: {
-                  position: 'relative',
-                  width: '144px',
-                  height: '144px',
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: '4px solid #111827',
-                  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
-                }
-              })
-            ]
-          }),
+        <a class="btn btn-youtube" href="https://www.youtube.com" target="_blank">
+          <span class="icon">▶️</span> YouTube
+        </a>
+        
+        <a class="btn btn-facebook" href="https://www.facebook.com" target="_blank">
+          <span class="icon">📘</span> Facebook
+        </a>
+      </div>
+    </div>
 
-          // Name: DIPRO PAL
-          React.createElement('h1', {
-            style: {
-              fontSize: '2.25rem',
-              fontWeight: '800',
-              color: 'white',
-              marginBottom: '8px',
-              letterSpacing: '0.025em',
-              textShadow: '0 4px 6px rgba(0, 0, 0, 0.3)'
-            }
-          }, 'DIPRO PAL'),
-          
-          React.createElement('p', {
-            style: {
-              color: '#d1d5db',
-              marginBottom: '32px',
-              fontWeight: '300',
-              letterSpacing: '0.05em'
-            }
-          }, 'Welcome to my World'),
+    <footer>Developed by Ribhu</footer>
 
-          // Social Media Buttons Container
-          React.createElement('div', {
-            style: { width: '100%', display: 'flex', flexDirection: 'column', gap: '16px' },
-            children: [
-              
-              // Instagram Button
-              React.createElement('a', {
-                href: 'https://www.instagram.com/dipro_official_2.0?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
-                target: '_blank',
-                rel: 'noopener noreferrer',
-                style: {
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '100%',
-                  padding: '16px 24px',
-                  borderRadius: '9999px',
-                  backgroundColor: 'rgba(17, 24, 39, 0.8)',
-                  border: '1px solid #ec4899',
-                  color: 'white',
-                  fontWeight: '700',
-                  fontSize: '1.125rem',
-                  textDecoration: 'none',
-                  backdropFilter: 'blur(4px)',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 0 0 transparent'
-                },
-                onMouseEnter: function(e: any) {
-                  e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
-                  e.currentTarget.style.boxShadow = '0 0 20px rgba(236, 72, 153, 0.6)';
-                  e.currentTarget.style.border = 'transparent';
-                },
-                onMouseLeave: function(e: any) {
-                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                  e.currentTarget.style.boxShadow = '0 0 0 transparent';
-                  e.currentTarget.style.border = '1px solid #ec4899';
-                }
-              }, 
-                React.createElement('FaInstagram', { style: { marginRight: '12px', color: '#ec4899', fontSize: '1.25rem' } }),
-                React.createElement('span', {
-                  style: { background: 'linear-gradient(to right, #ec4899, #a855f7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
-                }, 'Instagram')
-              ),
+  </body>
+  </html>
+  `);
+});
 
-              // YouTube Button
-              React.createElement('a', {
-                href: 'https://www.youtube.com',
-                target: '_blank',
-                rel: 'noopener noreferrer',
-                style: {
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '100%',
-                  padding: '16px 24px',
-                  borderRadius: '9999px',
-                  backgroundColor: 'rgba(17, 24, 39, 0.8)',
-                  border: '1px solid #dc2626',
-                  color: 'white',
-                  fontWeight: '700',
-                  fontSize: '1.125rem',
-                  textDecoration: 'none',
-                  backdropFilter: 'blur(4px)',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 0 0 transparent'
-                },
-                onMouseEnter: function(e: any) {
-                  e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
-                  e.currentTarget.style.boxShadow = '0 0 20px rgba(220, 38, 38, 0.6)';
-                  e.currentTarget.style.border = 'transparent';
-                },
-                onMouseLeave: function(e: any) {
-                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                  e.currentTarget.style.boxShadow = '0 0 0 transparent';
-                  e.currentTarget.style.border = '1px solid #dc2626';
-                }
-              },
-                React.createElement('FaYoutube', { style: { marginRight: '12px', color: '#dc2626', fontSize: '1.25rem' } }),
-                React.createElement('span', {
-                  style: { background: 'linear-gradient(to right, #dc2626, #f87171)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
-                }, 'YouTube')
-              ),
-
-              // Facebook Button
-              React.createElement('a', {
-                href: 'https://www.facebook.com',
-                target: '_blank',
-                rel: 'noopener noreferrer',
-                style: {
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '100%',
-                  padding: '16px 24px',
-                  borderRadius: '9999px',
-                  backgroundColor: 'rgba(17, 24, 39, 0.8)',
-                  border: '1px solid #2563eb',
-                  color: 'white',
-                  fontWeight: '700',
-                  fontSize: '1.125rem',
-                  textDecoration: 'none',
-                  backdropFilter: 'blur(4px)',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 0 0 transparent'
-                },
-                onMouseEnter: function(e: any) {
-                  e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
-                  e.currentTarget.style.boxShadow = '0 0 20px rgba(37, 99, 235, 0.6)';
-                  e.currentTarget.style.border = 'transparent';
-                },
-                onMouseLeave: function(e: any) {
-                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                  e.currentTarget.style.boxShadow = '0 0 0 transparent';
-                  e.currentTarget.style.border = '1px solid #2563eb';
-                }
-              },
-                React.createElement('FaFacebook', { style: { marginRight: '12px', color: '#2563eb', fontSize: '1.25rem' } }),
-                React.createElement('span', {
-                  style: { background: 'linear-gradient(to right, #2563eb, #60a5fa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
-                }, 'Facebook')
-              ),
-
-            ]
-          })
-        ]
-      }),
-
-      // Footer: Developed by Ribhu
-      React.createElement('div', {
-        style: {
-          position: 'absolute',
-          bottom: '32px',
-          width: '100%',
-          textAlign: 'center'
-        },
-        children: React.createElement('p', {
-          style: {
-            fontSize: '0.75rem',
-            color: '#6b7280',
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-            cursor: 'default'
-          }
-        }, 'Developed by Ribhu')
-      }),
-
-      // CSS for animation
-      React.createElement('style', null, `
-        @keyframes pulse {
-          0%, 100% { opacity: 0.2; }
-          50% { opacity: 0.3; }
-        }
-      `)
-    )
-  );
-}
+app.listen(PORT, () => {
+  console.log("Dipro Pal website running on port " + PORT);
+});
