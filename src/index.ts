@@ -59,7 +59,6 @@ app.get("/", (req: Request, res: Response) => {
     <div class="loading-text">DIPRO PAL</div>
     <div class="loading-bar"><div class="loading-progress"></div></div>
   </div>
-  <div class="cursor" id="cursor"></div>
   <div class="bg-image"></div>
   <div class="bg-overlay"></div>
   <div class="orb orb1"></div>
