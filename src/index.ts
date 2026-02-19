@@ -5,166 +5,195 @@ const PORT = process.env.PORT || 3000;
 
 app.get("/", (req: Request, res: Response) => {
   res.send(`
-  <!DOCTYPE html>
-  <html>
-  <head>
-    <title>AstraX - All In One Discord Bot</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-    <style>
-      *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family:'Poppins',sans-serif;
-      }
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIPRO PAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
-      body{
-        background:#000;
-        color:white;
-        text-align:center;
-        overflow-x:hidden;
-      }
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
 
-      body::before{
-        content:'';
-        position:fixed;
-        width:700px;
-        height:700px;
-        background:radial-gradient(circle,#00f5ff33,#ff008033);
-        filter:blur(120px);
-        top:20%;
-        left:50%;
-        transform:translateX(-50%);
-        z-index:-1;
-      }
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1f1c2c);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  overflow:hidden;
+  color:white;
+}
 
-      section{
-        padding:80px 20px;
-      }
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
 
-      .logo{
-        width:220px;
-        margin-bottom:25px;
-        animation: float 4s ease-in-out infinite;
-        filter: drop-shadow(0 0 30px #ff0080);
-      }
+/* Particles */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
 
-      @keyframes float {
-        0% { transform: translateY(0px); }
-        50% { transform: translateY(-15px); }
-        100% { transform: translateY(0px); }
-      }
+/* Glass Card */
+.card{
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:50px 40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(0,255,255,0.2);
+  width:350px;
+}
 
-      h1{
-        font-size:60px;
-        background: linear-gradient(90deg,#00f5ff,#8a2be2,#ff0080);
-        -webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;
-      }
+.profile{
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #00f5ff;
+  box-shadow:0 0 25px #00f5ff,0 0 50px #ff00ff;
+  animation:float 4s ease-in-out infinite;
+}
 
-      .tagline{
-        opacity:0.85;
-        margin:20px 0 40px;
-        font-size:20px;
-      }
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
 
-      .btn{
-        display:inline-block;
-        padding:18px 45px;
-        background: linear-gradient(90deg,#00f5ff,#ff0080);
-        color:white;
-        text-decoration:none;
-        border-radius:40px;
-        font-weight:bold;
-        transition:0.3s;
-        box-shadow:0 0 20px #00f5ff,0 0 30px #ff0080;
-      }
+h1{
+  margin-top:20px;
+  font-size:40px;
+  background:linear-gradient(90deg,#00f5ff,#8a2be2,#ff0080);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
 
-      .btn:hover{
-        transform:scale(1.08);
-        box-shadow:0 0 35px #00f5ff,0 0 60px #ff0080;
-      }
+.btn{
+  position:relative;
+  display:block;
+  margin:18px auto;
+  padding:14px;
+  width:220px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  color:white;
+  background:linear-gradient(90deg,#00f5ff,#ff0080);
+  box-shadow:0 0 20px #00f5ff,0 0 40px #ff0080;
+  overflow:hidden;
+  transition:0.3s;
+}
 
-      .features{
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-        gap:30px;
-        max-width:1000px;
-        margin:auto;
-      }
+.btn:hover{
+  transform:scale(1.08);
+}
 
-      .card{
-        background:#111;
-        padding:30px;
-        border-radius:20px;
-        transition:0.3s;
-        border:1px solid #222;
-      }
+.btn span{
+  position:relative;
+  z-index:2;
+}
 
-      .card:hover{
-        transform:translateY(-10px);
-        border-color:#ff0080;
-      }
+/* Ripple */
+.btn::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:0;
+  background:rgba(255,255,255,0.4);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  top:50%;
+  left:50%;
+  transition:width 0.4s ease,height 0.4s ease;
+}
 
-      footer{
-        padding:40px 20px;
-        background:#0a0a0a;
-        opacity:0.7;
-        font-size:14px;
-      }
-    </style>
-  </head>
-  <body>
+.btn:active::after{
+  width:300px;
+  height:300px;
+}
 
-    <section>
-      <img class="logo" src="https://cdn.discordapp.com/attachments/1473712921103302688/1473947061971058699/IMG_20260209_144032.png?ex=69980fac&is=6996be2c&hm=7b4287ebad66d5112bb202ce0ae671ea76fe4a8cc5ce87f82be3ef7219363de4&" />
-      <h1>ASTRAX</h1>
-      <p class="tagline">All In One Discord Bot – Moderation • Music • Tickets • Giveaways • Utility</p>
-      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1470688076358484080&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank">
-        🚀 Invite AstraX
-      </a>
-    </section>
+.footer{
+  margin-top:25px;
+  font-size:12px;
+  opacity:0.6;
+}
+</style>
+</head>
 
-    <section>
-      <h2 style="margin-bottom:50px;font-size:35px;">✨ Features</h2>
-      <div class="features">
-        <div class="card">
-          <h3>🛡 Advanced Moderation</h3>
-          <p>Auto moderation, logs, anti-spam, anti-link, and powerful admin tools.</p>
-        </div>
-        <div class="card">
-          <h3>🎵 Music System</h3>
-          <p>High quality music with smooth playback and fast response time.</p>
-        </div>
-        <div class="card">
-          <h3>🎫 Ticket System</h3>
-          <p>Professional support ticket panel with category & role management.</p>
-        </div>
-        <div class="card">
-          <h3>🎉 Giveaways</h3>
-          <p>Easy giveaway commands with reroll and multi-winner support.</p>
-        </div>
-        <div class="card">
-          <h3>📊 Leveling System</h3>
-          <p>XP system, rank cards, and leaderboard for community engagement.</p>
-        </div>
-        <div class="card">
-          <h3>⚡ 24/7 Online</h3>
-          <p>Fast & reliable uptime with optimized performance.</p>
-        </div>
-      </div>
-    </section>
+<body>
 
-    <footer>
-      © 2026 AstraX Bot | Made with ❤️ for Discord Communities
-    </footer>
+<canvas id="particles"></canvas>
 
-  </body>
-  </html>
-  `);
-});
+<div class="card">
+  <img class="profile"
+  src="https://cdn.discordapp.com/attachments/1473712920071246008/1473976579657830440/IMG_20260219_150553.jpg">
 
-app.listen(PORT, () => {
-  console.log("AstraX website running on port " + PORT);
+  <h1>DIPRO PAL</h1>
+
+  <a class="btn" target="_blank"
+  href="https://www.instagram.com/dipro_official_2.0?utm_source=ig_web_button_share_sheet">
+  <span>📸 Instagram</span></a>
+
+  <a class="btn" target="_blank"
+  href="https://youtube.com">
+  <span>▶ YouTube</span></a>
+
+  <a class="btn" target="_blank"
+  href="https://facebook.com">
+  <span>📘 Facebook</span></a>
+
+  <div class="footer">Developed by Ribhu</div>
+</div>
+
+<script>
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<60;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*3+1,
+    dx:(Math.random()-0.5),
+    dy:(Math.random()-0.5)
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgba(0,255,255,0.6)";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.x+=p.dx;
+    p.y+=p.dy;
+    if(p.x<0||p.x>canvas.width) p.dx*=-1;
+    if(p.y<0||p.y>canvas.height) p.dy*=-1;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
+`);
 });
