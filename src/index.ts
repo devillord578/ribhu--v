@@ -74,7 +74,7 @@ app.get("/", (req: Request, res: Response) => {
     <div class="links">
       <a class="btn btn-insta" href="https://www.instagram.com/dipro_official_2.0?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><span class="icon">📸</span><span class="btn-text">Instagram</span></a>
       <a class="btn btn-youtube" href="https://www.youtube.com" target="_blank"><span class="icon">▶️</span><span class="btn-text">YouTube</span></a>
-      <a class="btn btn-facebook" href="https://www.facebook.com" target="_blank"><span class="icon">📘</span><span class="btn-text">Facebook</span></a>
+      <a class="btn btn-facebook" href="https://www.facebook.com/share/1UJvrUn45J/" target="_blank"><span class="icon">📘</span><span class="btn-text">Facebook</span></a>
     </div>
   </div>
   <footer>Developed by Ribhu</footer>
