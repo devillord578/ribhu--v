@@ -72,12 +72,13 @@ app.get("/", (req: Request, res: Response) => {
     <h1>DIPRO PAL</h1>
     <p class="tagline">Welcome to my World</p>
     <div class="links">
-      <a class="btn btn-insta" href="https://www.instagram.com/dipro_official_2.0?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><span class="icon">📸</span><span class="btn-text">Instagram</span></a>
+      <a class="btn btn-insta" href="https://www.instagram.com/dipro_official_2.0?igsh=MW0zODcxOWdycmJvcg==" target="_blank"><span class="icon">📸</span><span class="btn-text">Instagram</span></a>
       <a class="btn btn-youtube" href="https://youtube.com/@artwithdipro2.o?si=cM7fr_dC3_9kTtog" target="_blank"><span class="icon">▶️</span><span class="btn-text">YouTube</span></a>
       <a class="btn btn-facebook" href="https://www.facebook.com/share/1UJvrUn45J/" target="_blank"><span class="icon">📘</span><span class="btn-text">Facebook</span></a>
     </div>
   </div>
   <footer>Developed by Ribhu</footer>
+  <footer>CONTACT WEBSITE DEVELOPER ribhubagchi3@gmail.com</footer>
 <audio id="bgMusic" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mp3">
   </audio>
