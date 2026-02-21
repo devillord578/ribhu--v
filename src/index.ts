@@ -78,7 +78,8 @@ app.get("/", (req: Request, res: Response) => {
     </div>
   </div>
   <footer>Developed by Ribhu<br>
-  CONTACT<span class="gmail">ribhubagchi3@gmail.com FOR WEBSITE MAKING</footer>
+  CONTACT<span
+  class="gmail">ribhubagchi3@gmail.com FOR WEBSITE MAKING</footer>
 <audio id="bgMusic" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mp3">
   </audio>
