@@ -77,7 +77,8 @@ app.get("/", (req: Request, res: Response) => {
       <a class="btn btn-facebook" href="https://www.facebook.com/share/1UJvrUn45J/" target="_blank"><span class="icon">📘</span><span class="btn-text">Facebook</span></a>
     </div>
   </div>
-  <footer>Developed by Ribhu</footer>
+  <footer>Developed by Ribhu<br>
+  CONTACT ribhubagchi3@gmail.com FOR WEBSITE MAKING</footer>
 <audio id="bgMusic" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mp3">
   </audio>
